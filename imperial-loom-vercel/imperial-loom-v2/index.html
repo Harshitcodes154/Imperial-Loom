@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Loom — Heritage Clothing Brand</title>
+  <meta name="description" content="Imperial Loom — Handcrafted heritage textiles from India's finest looms. Silk, khadi, linen, and more." />
+  <link rel="stylesheet" href="/public/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="il-announce">
+    Free shipping on orders above ₹2,999 &nbsp;·&nbsp; New SS25 Collection Now Live
+  </div>
+
+  <!-- Navigation -->
+  <nav class="il-nav">
+    <div class="il-logo">Imperial <span>Loom</span></div>
+    <ul class="il-nav-links">
+      <li><a href="#products-section">New In</a></li>
+      <li><a href="#products-section">Men</a></li>
+      <li><a href="#products-section">Women</a></li>
+      <li><a href="#products-section">Collections</a></li>
+      <li><a href="#products-section">Sale</a></li>
+    </ul>
+    <div class="il-nav-right">
+      <button class="il-icon-btn" title="Search" onclick="alert('Search coming soon!')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="il-icon-btn" title="Wishlist" onclick="alert('Wishlist: ' + wishlistCount + ' items')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="il-icon-btn" title="Account" onclick="alert('Sign in coming soon!')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="il-icon-btn" id="cart-btn" title="Cart" onclick="openCart()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="il-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="il-hero">
+    <div class="il-hero-left">
+      <div class="il-tag">SS25 Collection</div>
+      <h1>Woven with<br><em>Imperial</em><br>Precision</h1>
+      <p>Each thread tells a story of heritage craftsmanship. Discover textiles born from India's finest looms, tailored for the modern soul.</p>
+      <div class="il-hero-btns">
+        <button class="btn-gold" onclick="scrollToProducts()">Shop the Collection</button>
+        <button class="btn-ghost" onclick="scrollToStory()">Our Story</button>
+      </div>
+      <div class="il-hero-stats">
+        <div><div class="stat-num">18+</div><div class="stat-lbl">Years of Craft</div></div>
+        <div><div class="stat-num">240+</div><div class="stat-lbl">Artisans</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-lbl">Natural Fibres</div></div>
+      </div>
+    </div>
+    <div class="il-hero-right">
+      <div class="hero-item-card">
+        <div class="hero-item-img" style="background:#2C2620">🥻</div>
+        <div class="hero-item-info">
+          <div class="hero-item-name">Silk Kurta</div>
+          <div class="hero-item-price">₹4,200</div>
+        </div>
+      </div>
+      <div class="hero-item-card" style="margin-top:24px">
+        <div class="hero-item-img" style="background:#1E2820">🧥</div>
+        <div class="hero-item-info">
+          <div class="hero-item-name">Linen Coat</div>
+          <div class="hero-item-price">₹7,800</div>
+        </div>
+      </div>
+      <div class="hero-item-card">
+        <div class="hero-item-img" style="background:#211C2A">👘</div>
+        <div class="hero-item-info">
+          <div class="hero-item-name">Bandhani Set</div>
+          <div class="hero-item-price">₹5,500</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Section -->
+  <section class="il-section" style="background:#fff">
+    <div class="il-section-header">
+      <div class="il-section-title">Shop by <em>Category</em></div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="scrollToProducts()">
+        <div class="cat-card-img" style="background:#F0EBE2">👔</div>
+        <div class="cat-card-body"><span class="cat-card-name">Men's Ethnic</span><span class="cat-arrow">→</span></div>
+      </div>
+      <div class="cat-card" onclick="scrollToProducts()">
+        <div class="cat-card-img" style="background:#EDE5F0">👗</div>
+        <div class="cat-card-body"><span class="cat-card-name">Women's Wear</span><span class="cat-arrow">→</span></div>
+      </div>
+      <div class="cat-card" onclick="scrollToProducts()">
+        <div class="cat-card-img" style="background:#E8EFF0">🧣</div>
+        <div class="cat-card-body"><span class="cat-card-name">Accessories</span><span class="cat-arrow">→</span></div>
+      </div>
+      <div class="cat-card" onclick="scrollToProducts()">
+        <div class="cat-card-img" style="background:#F0EDE2">🧶</div>
+        <div class="cat-card-body"><span class="cat-card-name">Fabrics</span><span class="cat-arrow">→</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="il-section" id="products-section">
+    <div class="il-section-header">
+      <div class="il-section-title">Featured <em>Collection</em></div>
+      <span class="il-see-all" onclick="alert('Full catalogue coming soon!')">View all</span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-chip on" onclick="filterToggle(this)">All</button>
+      <button class="filter-chip" onclick="filterToggle(this)">Men</button>
+      <button class="filter-chip" onclick="filterToggle(this)">Women</button>
+      <button class="filter-chip" onclick="filterToggle(this)">New In</button>
+      <button class="filter-chip" onclick="filterToggle(this)">Sale</button>
+      <select class="sort-sel">
+        <option>Sort: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest First</option>
+      </select>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:#EDE5D8">
+          🥻
+          <span class="prod-badge new">New In</span>
+          <div class="prod-fav" onclick="toggleFav(this)" title="Add to wishlist">♡</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Imperial Loom</div>
+          <div class="prod-name">Chanderi Silk Kurta</div>
+          <div class="stars">★★★★★ <span class="rating-count">(48)</span></div>
+          <div class="prod-desc">Hand-woven chanderi with gold zari border. Breathable, elegant.</div>
+          <div class="prod-sizes">
+            <span class="size-pill active">XS</span><span class="size-pill">S</span><span class="size-pill">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-price"><span class="price-main">₹4,200</span></div>
+            <div class="prod-actions">
+              <button class="btn-quick" onclick="addToCart(this, 'Chanderi Silk Kurta', 4200)">+ Cart</button>
+              <button class="btn-cart" onclick="buyNow('Chanderi Silk Kurta', 4200)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:#D8E5E0">
+          🧥
+          <span class="prod-badge">Bestseller</span>
+          <div class="prod-fav" onclick="toggleFav(this)" title="Add to wishlist">♡</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Imperial Loom</div>
+          <div class="prod-name">Khadi Linen Blazer</div>
+          <div class="stars">★★★★☆ <span class="rating-count">(92)</span></div>
+          <div class="prod-desc">Pure khadi linen, unlined, structured. The contemporary Indian formal.</div>
+          <div class="prod-sizes">
+            <span class="size-pill">S</span><span class="size-pill active">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-price"><span class="price-main">₹7,800</span></div>
+            <div class="prod-actions">
+              <button class="btn-quick" onclick="addToCart(this, 'Khadi Linen Blazer', 7800)">+ Cart</button>
+              <button class="btn-cart" onclick="buyNow('Khadi Linen Blazer', 7800)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:#E5D8E5">
+          👘
+          <span class="prod-badge sale">Sale 30%</span>
+          <div class="prod-fav" onclick="toggleFav(this)" title="Add to wishlist">♡</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Imperial Loom</div>
+          <div class="prod-name">Bandhani Anarkali Set</div>
+          <div class="stars">★★★★★ <span class="rating-count">(37)</span></div>
+          <div class="prod-desc">Rajasthani tie-dye technique on cotton-silk blend. With dupatta.</div>
+          <div class="prod-sizes">
+            <span class="size-pill">XS</span><span class="size-pill active">S</span><span class="size-pill">M</span><span class="size-pill">L</span>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-price"><span class="price-main">₹3,850</span><span class="price-old">₹5,500</span></div>
+            <div class="prod-actions">
+              <button class="btn-quick" onclick="addToCart(this, 'Bandhani Anarkali Set', 3850)">+ Cart</button>
+              <button class="btn-cart" onclick="buyNow('Bandhani Anarkali Set', 3850)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:#E5EAD8">
+          🩱
+          <span class="prod-badge new">New In</span>
+          <div class="prod-fav" onclick="toggleFav(this)" title="Add to wishlist">♡</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Imperial Loom</div>
+          <div class="prod-name">Block Print Coord Set</div>
+          <div class="stars">★★★★☆ <span class="rating-count">(21)</span></div>
+          <div class="prod-desc">Indigo hand block print. Relaxed fit top + straight trousers.</div>
+          <div class="prod-sizes">
+            <span class="size-pill">XS</span><span class="size-pill">S</span><span class="size-pill active">M</span><span class="size-pill">L</span><span class="size-pill">XL</span>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-price"><span class="price-main">₹5,200</span></div>
+            <div class="prod-actions">
+              <button class="btn-quick" onclick="addToCart(this, 'Block Print Coord Set', 5200)">+ Cart</button>
+              <button class="btn-cart" onclick="buyNow('Block Print Coord Set', 5200)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:#DAD8E5">
+          🧣
+          <div class="prod-fav" onclick="toggleFav(this)" title="Add to wishlist">♡</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Imperial Loom</div>
+          <div class="prod-name">Pashmina Stole</div>
+          <div class="stars">★★★★★ <span class="rating-count">(63)</span></div>
+          <div class="prod-desc">100% Kashmiri pashmina. Hand-embroidered sozni motifs. Gift-boxed.</div>
+          <div class="prod-sizes">
+            <span class="size-pill active">One Size</span>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-price"><span class="price-main">₹9,500</span></div>
+            <div class="prod-actions">
+              <button class="btn-quick" onclick="addToCart(this, 'Pashmina Stole', 9500)">+ Cart</button>
+              <button class="btn-cart" onclick="buyNow('Pashmina Stole', 9500)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:#E5DDD8">
+          👕
+          <span class="prod-badge sale">Sale 20%</span>
+          <div class="prod-fav" onclick="toggleFav(this)" title="Add to wishlist">♡</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Imperial Loom</div>
+          <div class="prod-name">Ikat Nehru Jacket</div>
+          <div class="stars">★★★★☆ <span class="rating-count">(44)</span></div>
+          <div class="prod-desc">Geometric ikat weave in earthy tones. Mandarin collar, 4-button.</div>
+          <div class="prod-sizes">
+            <span class="size-pill">S</span><span class="size-pill">M</span><span class="size-pill active">L</span><span class="size-pill">XL</span><span class="size-pill">XXL</span>
+          </div>
+          <div class="prod-foot">
+            <div class="prod-price"><span class="price-main">₹3,360</span><span class="price-old">₹4,200</span></div>
+            <div class="prod-actions">
+              <button class="btn-quick" onclick="addToCart(this, 'Ikat Nehru Jacket', 3360)">+ Cart</button>
+              <button class="btn-cart" onclick="buyNow('Ikat Nehru Jacket', 3360)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Heritage Banner -->
+  <section class="il-banner" id="story-section">
+    <div class="il-banner-text">
+      <div class="il-banner-pre">Limited Heritage Edition</div>
+      <div class="il-banner-h">The Royal Weave<br><em>Collection</em></div>
+      <div class="il-banner-p">Inspired by Mughal court textiles. Each piece is hand-loomed by master weavers in Varanasi, numbered and comes with a certificate of authenticity.</div>
+      <div class="il-banner-btns">
+        <button class="btn-gold" onclick="scrollToProducts()">Explore Heritage</button>
+        <button class="btn-ghost" onclick="alert('Watch video coming soon!')">Watch the Craft</button>
+      </div>
+    </div>
+    <div class="banner-icon">🏺</div>
+  </section>
+
+  <!-- Perks Section -->
+  <section class="il-section" style="background:#fff">
+    <div class="il-section-header">
+      <div class="il-section-title">Why <em>Imperial Loom</em></div>
+    </div>
+    <div class="perks-grid">
+      <div class="perk-card">
+        <div class="perk-icon">🧵</div>
+        <div class="perk-title">Artisan Made</div>
+        <div class="perk-desc">Every piece is handcrafted by skilled weavers with generations of expertise</div>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">🌿</div>
+        <div class="perk-title">Natural Fibres</div>
+        <div class="perk-desc">We use only ethically sourced silk, cotton, linen and wool — no synthetics</div>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">📦</div>
+        <div class="perk-title">Free Returns</div>
+        <div class="perk-desc">15-day hassle-free returns. Exchange or full refund, no questions asked</div>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">✦</div>
+        <div class="perk-title">IL Privilege</div>
+        <div class="perk-desc">Earn points on every purchase. Unlock early access, gifts and exclusive drops</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="nl-h">Join the Inner Circle</div>
+    <div class="nl-p">Be first to know about new collections, craft stories and private sales.</div>
+    <div class="nl-form">
+      <input class="nl-input" type="email" id="nl-email" placeholder="Your email address" />
+      <button class="nl-btn" onclick="subscribeNL()">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="il-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Imperial <span>Loom</span></div>
+        <div class="footer-tagline">Heritage craft for the contemporary Indian wardrobe.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#products-section">New Arrivals</a></li>
+          <li><a href="#products-section">Men's Collection</a></li>
+          <li><a href="#products-section">Women's Collection</a></li>
+          <li><a href="#products-section">Sale</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">About</div>
+        <ul class="footer-links">
+          <li><a href="#story-section">Our Story</a></li>
+          <li><a href="#">Artisans</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Help</div>
+        <ul class="footer-links">
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Care Instructions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Imperial Loom. All rights reserved.</div>
+      <div class="footer-social">
+        <div class="soc-btn" onclick="alert('LinkedIn coming soon!')">in</div>
+        <div class="soc-btn" onclick="alert('Instagram coming soon!')">ig</div>
+        <div class="soc-btn" onclick="alert('Facebook coming soon!')">fb</div>
+        <div class="soc-btn" onclick="alert('YouTube coming soon!')">yt</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <div class="cart-title">Your Cart <span id="cart-count-sidebar">(0 items)</span></div>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">Your cart is empty.<br>Start shopping above!</div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">Total: <span id="cart-total">₹0</span></div>
+      <button class="btn-gold" style="width:100%;padding:15px" onclick="alert('Checkout coming soon!')">Proceed to Checkout</button>
+      <button class="btn-ghost" style="width:100%;padding:12px;color:#1C1917;border-color:#D5CEC4;margin-top:8px" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script src="/public/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "name": "imperial-loom",
+  "outputDirectory": ".",
+  "routes": [
+    { "src": "/public/(.*)", "dest": "/public/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
